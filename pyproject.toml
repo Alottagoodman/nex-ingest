@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling>=1.25.0", "nex-init>=0.3.1"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nex-ingest"
+version = "0.1.0"
+description = "Zero-Bloat Polyglot Dataroom & Document Ingestion Engine with SHA-256 Page Lineage, Stdlib OOXML/XLSX/DOCX/PPTX & Trinity Bridges"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT OR Apache-2.0" }
+authors = [{ name = "The Trinity", email = "inquiries@houseoflawpc.com" }]
+keywords = ["ingestion", "dataroom", "pdf", "xlsx", "docx", "pptx", "ai-agents", "rcti"]
+dependencies = [
+    "nex-init>=0.3.1",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+pdf = ["pypdf>=6.0.0", "pdfplumber>=0.11.0"]
+fast = ["pypdfium2>=4.30.0", "fastexcel>=0.21.0"]
+trinity = ["nex-airgap>=0.2.0", "nex-compact-pro>=0.1.0"]
+
+[project.scripts]
+nex-ingest = "nex_ingest_components.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["nex_ingest.py", "nex_ingest_components"]
